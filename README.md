@@ -39,8 +39,11 @@ Command line:
 
 ## How it works
 
-simulator → fusion → detector (rules, optional Gemini) → memory → rules (`agent/rules.yaml`) → risk score →
+simulator → fusion → rule detector → memory → rules (`agent/rules.yaml`) → risk score →
 incident dedupe → analyst note for high and critical alerts
+
+Detection is rule-based, with or without a key. The Gemini detector in `agent/llm.py` is used only for the
+comparison under Experiments and in tests.
 
 | Part | What it does |
 |---|---|
