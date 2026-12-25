@@ -1,0 +1,21 @@
+{"note": "Written and labelled by Claude, after the rules were frozen and before either detector ran on them. [zone, caption, [[object_type, action, attributes]]]",
+"captions": [
+["main_gate", "a crimson SUV noses in through the open gate", [["vehicle", "entering", {"colour": "red", "class": "suv"}]]],
+["garage", "an F150 in navy sits motionless outside the roller door", [["vehicle", "parked", {"colour": "blue", "make": "Ford", "model": "F-150", "class": "pickup"}]]],
+["driveway", "a silver estate car is backing down the drive towards the road", [["vehicle", "leaving", {"colour": "silver", "class": "car"}]]],
+["parking", "black van left standing in bay two since earlier", [["vehicle", "parked", {"colour": "black", "class": "van"}]]],
+["main_gate", "a bloke in a red hooded top keeps hanging about by the post box", [["person", "loitering", {"clothing": "red hoodie"}]]],
+["perimeter_fence", "somebody is hauling themselves over the chain link", [["person", "climbing", {}]]],
+["warehouse_door", "a man in a green jacket is jiggling the lock", [["person", "trying_door", {"clothing": "green jacket"}]]],
+["main_gate", "courier sets a box down on the mat", [["person", "dropping", {}], ["package", "present", {}]]],
+["backyard", "a ginger tabby stalks along the wall", [["animal", "present", {"species": "cat", "colour": "brown"}]]],
+["driveway", "two crows pecking at the gravel", [["animal", "present", {"species": "bird"}]]],
+["garage", "nothing but the lawnmower and a coiled hose", []],
+["parking", "the car park sign rattles in the breeze, bays deserted", []],
+["main_gate", "not a soul about, gate latched", []],
+["perimeter_fence", "a plastic bag is snagged on the wire", []],
+["driveway", "white hatchback swings onto the property", [["vehicle", "entering", {"colour": "white", "class": "hatchback"}]]],
+["warehouse_door", "woman wearing a black backpack walking up to the warehouse door", [["person", "present", {"clothing": "black backpack"}]]],
+["main_gate", "the grey saloon noses back out into the street", [["vehicle", "leaving", {"colour": "grey", "class": "sedan"}]]],
+["backyard", "no dog in sight, only the empty kennel", []]
+]}

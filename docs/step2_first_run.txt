@@ -1,0 +1,26 @@
+F001 06:05 main_gate        main gate closed, early morning haze, no activity
+F002 06:20 perimeter_fence  fence line clear, dew on the grass
+F003 06:35 warehouse_door   warehouse door shut, padlock in place
+F004 06:50 backyard         empty backyard, birds on the wall
+      -> animal present [species=bird] zone=backyard conf=0.65
+F005 07:00 backyard         a brown dog trotting across the backyard lawn
+      -> animal present [species=dog colour=brown] zone=backyard conf=0.8
+F006 07:01 backyard         dog sniffing around the flower beds in the back yard
+      -> animal present [species=dog] zone=backyard conf=0.65
+F007 07:20 driveway         driveway clear, sun just reaching the paving
+F008 07:40 parking          empty parking bays, no vehicles present
+F009 07:58 main_gate        gate closed, quiet street side
+F010 08:05 parking          parking bays empty, clear morning light
+F011 08:15 main_gate        a dark blue pickup, looks like a Ford F-150, rolling through the gate
+      -> vehicle entering [colour=blue make=Ford model=F-150 class=pickup] zone=main_gate conf=1.0
+F012 08:16 driveway         blue Ford F-150 driving slowly up the driveway toward the house
+      -> vehicle entering [colour=blue make=Ford model=F-150 class=pickup] zone=driveway conf=1.0
+F013 08:18 garage           a blue pickup truck (Ford F-150) pulls up and parks in front of the garage
+      -> vehicle parked [colour=blue make=Ford model=F-150 class=pickup] zone=garage conf=1.0
+F014 08:30 garage           blue F-150 pickup still parked by the garage door, engine off
+      -> vehicle parked [colour=blue make=Ford model=F-150 class=pickup] zone=garage conf=1.0
+F015 08:40 garage           parked blue Ford pickup, F-150 body style, next to the garage
+      -> vehicle parked [colour=blue make=Ford model=F-150 class=pickup] zone=garage conf=1.0
+
+Wrong captions: 0 of 91
+

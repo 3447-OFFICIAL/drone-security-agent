@@ -1,0 +1,49 @@
+....F.FF                                                                 [100%]
+================================== FAILURES ===================================
+_______________ test_long_dedupe_keeps_one_incident_per_streak ________________
+
+    def test_long_dedupe_keeps_one_incident_per_streak():
+        """A streak's later hit can arrive over 10 minutes after the last one; it is still one incident."""
+        book = AlertBook(load_config())
+        for minutes in (2, 14):
+            book.add(Hit("loitering", "high", START + timedelta(minutes=minutes), "garage", "m", "r", ["F"],
+                         since=START, entity_id="E1"))
+>       assert len(book.alerts) == 1
+E       AssertionError: assert 2 == 1
+E        +  where 2 = len([Alert(alert_id='A001', rule='loitering', severity='high', score=97.5, message='m', ts_start=datetime.datetime(2026, 1...'], zone='garage', recommendation='r', reasoning='loitering: high base 75 x1.3 new today = 98 (high)', entity_id='E1')])
+E        +    where [Alert(alert_id='A001', rule='loitering', severity='high', score=97.5, message='m', ts_start=datetime.datetime(2026, 1...'], zone='garage', recommendation='r', reasoning='loitering: high base 75 x1.3 new today = 98 (high)', entity_id='E1')] = <agent.risk.AlertBook object at 0x000001F5B3416510>.alerts
+
+tests\test_acceptance.py:92: AssertionError
+_____________________________ test_qa_without_key _____________________________
+
+day = (<agent.index.Index object at 0x000001F5B44E2600>, [Alert(alert_id='A001', rule='package_delivery', severity='low', sc... hour compared with the past week', entity_id='E009'), ...], <agent.memory.EntityTracker object at 0x000001F5B3491670>)
+tmp_path = WindowsPath('C:/Users/user/AppData/Local/Temp/pytest-of-user/pytest-19/test_qa_without_key0')
+
+    def test_qa_without_key(day, tmp_path):
+        qa = QA(day[0], Gemini(key="", cache_path=tmp_path / "cache.json"))
+        assert "F011" in qa.answer("When did the blue truck arrive?")
+        assert "F017" in qa.answer("and when did it leave?")
+        van = qa.answer("What vehicles came today?")
+>       assert "F025" in van and "F011" in van
+E       AssertionError: assert ('F025' in '08:15 F011 entering at main_gate: a dark blue pickup, looks like a Ford F-150, rolling through the gate\n08:16 F012 e...y and stops, make unclear\n17:40 F055 entering at main_gate: that dark blue Ford F-150 is back, turning in at the gate')
+
+tests\test_acceptance.py:113: AssertionError
+______________________ test_robustness_500_random_frames ______________________
+
+tmp_path = WindowsPath('C:/Users/user/AppData/Local/Temp/pytest-of-user/pytest-19/test_robustness_500_random_fra0')
+
+    def test_robustness_500_random_frames(tmp_path):
+        ids = random_day(tmp_path / "random.json")
+        with Index(":memory:") as index:
+            alerts, _ = run(index=index, path=tmp_path / "random.json")
+            assert alerts and all(set(a.frame_ids) <= ids for a in alerts)
+>           assert index.db.execute("SELECT count(*) FROM alerts").fetchone()[0] == len(alerts)
+E           AssertionError: assert 213 == 214
+E            +  where 214 = len([Alert(alert_id='A001', rule='high_wind', severity='high', score=75.0, message='Wind 55 km/h, 06:00.', ts_start=dateti... low base 25 x1.3 new today = 32 (low); unusual here at this hour compared with the past week', entity_id='E005'), ...])
+
+tests\test_acceptance.py:143: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_acceptance.py::test_long_dedupe_keeps_one_incident_per_streak
+FAILED tests/test_acceptance.py::test_qa_without_key - AssertionError: assert...
+FAILED tests/test_acceptance.py::test_robustness_500_random_frames - Assertio...
+3 failed, 5 passed in 1.34s

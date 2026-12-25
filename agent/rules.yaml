@@ -1,0 +1,73 @@
+# Thresholds, weights and rule texts. Animals are ignored by every rule.
+night: {start_hour: 22, end_hour: 5, factor: 1.5}
+novelty: {new: 1.3, known: 0.8}
+weights: {low: 25, medium: 50, high: 75, critical: 100}
+bands: {critical: 160, high: 70, medium: 40}   # minimum score; anything lower is low
+zone_sensitivity: {perimeter_fence: 1.4, warehouse_door: 1.3}   # others 1.0
+restricted_zones: [warehouse_door, garage, backyard]
+known_vehicles:
+  - {colour: blue, make: Ford, model: F-150}
+dedupe_minutes: 10
+
+rules:
+  night_person:
+    description: A person in any zone at night
+    conditions: {}
+    base_severity: high
+    message: "{name} at {zone} at night, {time}."
+    recommendation: "Check the {zone} camera and confirm who this is."
+  loitering:
+    description: The same person stays in one zone
+    conditions: {min_frames: 3, min_minutes: 5}
+    base_severity: high
+    message: "{name} loitering at {zone}, {time}."
+    recommendation: "Watch the {zone} and challenge the person over the speaker."
+  perimeter_breach:
+    description: A person climbing, or at the perimeter fence
+    conditions: {zone: perimeter_fence, action: climbing}
+    base_severity: critical
+    message: "{name} breaching the perimeter at {zone}, {time}."
+    recommendation: "Alert the guard now and send the drone to the {zone}."
+  intrusion_path:
+    description: A perimeter breach followed by a person in a restricted zone
+    conditions: {within_minutes: 10}
+    base_severity: critical
+    message: "{name} moved from the perimeter to {zone}, {time}."
+    recommendation: "Call security: an intruder is at the {zone}."
+  long_parking:
+    description: An unknown vehicle stays parked
+    conditions: {min_minutes: 30}
+    base_severity: medium
+    message: "{name} parked long at {zone}, {time}."
+    recommendation: "Verify who owns the vehicle at the {zone}."
+  repeat_visitor:
+    description: The same vehicle visits again today
+    conditions: {min_visits: 2}
+    base_severity: low
+    message: "{name} back at {zone}, {time}."
+    recommendation: "For information only."
+  unknown_night_vehicle:
+    description: A vehicle at night
+    conditions: {}
+    base_severity: high          # a vehicle not seen before today
+    seen_severity: medium        # known, or already seen today
+    message: "{name} at {zone} at night, {time}."
+    recommendation: "Confirm the vehicle at the {zone} is expected."
+  package_delivery:
+    description: A package is delivered
+    conditions: {}
+    base_severity: low
+    message: "{name} delivered at {zone}, {time}."
+    recommendation: "Collect the package from the {zone}."
+  low_battery:
+    description: Drone battery low
+    conditions: {below_pct: 20}
+    base_severity: high
+    message: "Drone battery at {value:.0f}%, {time}."
+    recommendation: "Return the drone to the dock and charge."
+  high_wind:
+    description: Wind too strong to fly
+    conditions: {above_kmh: 40}
+    base_severity: high
+    message: "Wind {value:.0f} km/h, {time}."
+    recommendation: "Hold the drone in the dock until the wind drops."
